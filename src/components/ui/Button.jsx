@@ -1,5 +1,5 @@
 const base =
-  'group inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 select-none';
+  'group inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-all duration-300 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 select-none [-webkit-tap-highlight-color:transparent]';
 
 const variants = {
   primary:

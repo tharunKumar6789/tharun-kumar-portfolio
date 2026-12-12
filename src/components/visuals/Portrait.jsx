@@ -8,8 +8,36 @@ const spec = [
   ['Focus', 'QA · Dev · AI/ML · FDE'],
 ];
 
+/** Phone variant: slim card with avatar + key facts (keeps the hero short). */
+function CompactPortrait() {
+  return (
+    <div className="glass relative overflow-hidden rounded-3xl p-4">
+      <div aria-hidden className="absolute -top-16 -right-10 size-40 rounded-full bg-accent/20 blur-3xl" />
+      <div className="relative flex items-center gap-4">
+        <div className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-white/10 bg-ink-850">
+          {profile.photo ? (
+            <img src={profile.photo} alt={`Portrait of ${profile.name}`} className="size-full object-cover" width="64" height="64" />
+          ) : (
+            <span className="font-serif text-3xl italic text-gradient">{profile.initials}</span>
+          )}
+        </div>
+        <div className="min-w-0">
+          <p className="truncate font-medium tracking-tight text-fg">{profile.name}</p>
+          <p className="truncate text-sm text-fg-muted">{profile.position}, {profile.organization}</p>
+          <p className="truncate text-xs text-fg-dim">B.Sc. Computer Science</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** Portrait + "spec sheet" with a restrained 3D tilt. Monogram until `profile.photo` is set. */
-export default function Portrait() {
+export default function Portrait({ compact = false }) {
+  if (compact) return <CompactPortrait />;
+  return <FullPortrait />;
+}
+
+function FullPortrait() {
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
   const rx = useSpring(useTransform(my, [0, 1], [5, -5]), { stiffness: 150, damping: 20 });

@@ -37,7 +37,7 @@ export default function Projects() {
       intro="Five projects across product software, industrial visualization and machine learning. Filter by discipline to see where each kind of work happened."
     >
       <LayoutGroup>
-        <div role="toolbar" aria-label="Filter projects by discipline" className="mb-10 flex flex-wrap gap-2">
+        <div role="toolbar" aria-label="Filter projects by discipline" className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:mb-10 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
           {projectFilters.map((f) => {
             const count = f.key === 'all' ? projects.length : projects.filter((p) => p.categories.includes(f.key)).length;
             const on = filter === f.key;
@@ -47,7 +47,7 @@ export default function Projects() {
                 type="button"
                 onClick={() => choose(f.key)}
                 aria-pressed={on}
-                className={`relative rounded-full border px-4 py-2 text-sm transition-colors ${on ? 'border-transparent text-ink-950' : 'border-white/10 text-fg-muted hover:border-white/20 hover:text-fg'}`}
+                className={`relative min-h-10 shrink-0 rounded-full border px-4 py-2 text-sm whitespace-nowrap transition-colors active:scale-[0.97] ${on ? 'border-transparent text-ink-950' : 'border-white/10 text-fg-muted hover:border-white/20 hover:text-fg'}`}
               >
                 {on && <motion.span layoutId="project-filter" className="absolute inset-0 -z-10 rounded-full bg-fg" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
                 {f.label}

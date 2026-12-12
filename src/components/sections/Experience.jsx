@@ -8,12 +8,15 @@ import Section from '../ui/Section.jsx';
 import SpotlightCard from '../ui/SpotlightCard.jsx';
 import Tag from '../ui/Tag.jsx';
 import Text from '../ui/Text.jsx';
+import SwipeDots from '../ui/SwipeDots.jsx';
+import useSwipe from '../../hooks/useSwipe.js';
 
 /** Scrollytelling: sticky organisation rail with a role index that tracks the card in view. */
 export default function Experience() {
   const e = experience;
   const [active, setActive] = useState(0);
   const refs = useRef([]);
+  const swipe = useSwipe('Roles');
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -85,12 +88,18 @@ export default function Experience() {
           </div>
         </aside>
 
-        {/* Role cards */}
-        <ol className="space-y-4 lg:col-span-8">
+        {/* Role cards — phone: swipe carousel; tablet/desktop: vertical list */}
+        <div className="min-w-0 lg:col-span-8">
+        <p className="eyebrow mb-4 sm:hidden">Six roles · swipe</p>
+        <ol
+          ref={swipe.ref}
+          {...swipe.containerProps}
+          className="-mx-5 flex snap-x snap-mandatory scroll-px-5 items-start gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:block sm:space-y-4 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+        >
           {e.roles.map((r, i) => (
-            <li key={r.title} id={`role-${i}`} data-index={i} ref={(el) => (refs.current[i] = el)} className="scroll-mt-28">
-              <Reveal>
-                <SpotlightCard className={`p-6 sm:p-8 ${active === i ? 'border-white/[0.13]' : ''}`}>
+            <li key={r.title} id={`role-${i}`} data-index={i} ref={(el) => (refs.current[i] = el)} className="w-[86%] shrink-0 snap-start scroll-mt-28 sm:w-auto">
+              <Reveal className="h-full">
+                <SpotlightCard className={`h-full p-6 sm:p-8 ${active === i ? 'border-white/[0.13]' : ''}`}>
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-start gap-4">
                       <span className={`grid size-11 shrink-0 place-items-center rounded-xl border transition-colors duration-500 ${active === i ? 'border-accent/40 bg-accent/10 text-accent' : 'border-white/10 bg-ink-800 text-fg-muted'}`}>
@@ -118,6 +127,8 @@ export default function Experience() {
             </li>
           ))}
         </ol>
+        <SwipeDots count={e.roles.length} active={swipe.active} onSelect={swipe.scrollTo} label="Role" />
+        </div>
       </div>
     </Section>
   );

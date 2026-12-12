@@ -12,7 +12,7 @@ export default function Footer() {
   ].filter(Boolean);
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.06]">
+    <footer id="site-footer" className="relative overflow-hidden border-t border-white/[0.06]">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
       <div className="mx-auto max-w-7xl px-5 pt-20 sm:px-8">
         <div className="grid gap-12 md:grid-cols-12">

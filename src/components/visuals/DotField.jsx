@@ -10,7 +10,9 @@ export default function DotField({ gap = 26, radius = 170, className = '' }) {
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas.getContext('2d');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(hover: none), (pointer: coarse)').matches; // static on touch devices
     const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
     let w = 0, h = 0, dpr = 1, raf = 0, visible = true, t = 0;
 

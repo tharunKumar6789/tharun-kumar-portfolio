@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import useMediaQuery from '../../hooks/useMediaQuery.js';
 import { motion } from 'framer-motion';
 import { skills } from '../../data/profile.js';
 import { Icon } from '../../lib/icons.jsx';
@@ -8,6 +9,8 @@ import TechIcon from '../ui/TechIcon.jsx';
 
 export default function Skills() {
   const [focus, setFocus] = useState(null);
+  // Dim-to-focus only with a real pointer; taps on phones would leave cards stuck dimmed
+  const canHover = useMediaQuery('(hover: hover) and (pointer: fine)');
 
   return (
     <Section
@@ -15,7 +18,7 @@ export default function Skills() {
       index="04"
       eyebrow="Technical Skills"
       title={<>A toolkit that spans the <span className="em text-gradient">whole lifecycle.</span></>}
-      intro="From writing code to testing it, automating it, deploying it and evaluating intelligent systems. Hover or focus a category to highlight it."
+      intro={<>From writing code to testing it, automating it, deploying it and evaluating intelligent systems.<span className="hidden md:inline"> Hover or focus a category to highlight it.</span></>}
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((group, gi) => {
@@ -23,12 +26,12 @@ export default function Skills() {
           return (
             <Reveal key={group.category} delay={(gi % 3) * 0.06}>
               <div
-                onMouseEnter={() => setFocus(gi)}
+                onMouseEnter={() => canHover && setFocus(gi)}
                 onMouseLeave={() => setFocus(null)}
-                onFocus={() => setFocus(gi)}
+                onFocus={() => canHover && setFocus(gi)}
                 onBlur={() => setFocus(null)}
                 tabIndex={0}
-                className={`card h-full p-6 transition-all duration-300 hover:border-white/[0.14] ${
+                className={`card h-full p-5 transition-all duration-300 sm:p-6 hover:border-white/[0.14] ${
                   dimmed ? 'opacity-45' : 'opacity-100'
                 }`}
               >

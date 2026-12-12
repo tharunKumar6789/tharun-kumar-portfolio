@@ -33,10 +33,10 @@ function NameLine({ children, delay, className = '' }) {
 
 export default function Hero() {
   return (
-    <section id="top" aria-label="Introduction" className="relative isolate flex min-h-[100svh] items-center pt-32 pb-28 lg:pt-36">
+    <section id="top" aria-label="Introduction" className="relative isolate flex min-h-[100svh] items-center pt-28 pb-16 sm:pt-32 sm:pb-28 lg:pt-36">
       <HeroBackground />
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:gap-16 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7 xl:col-span-7">
           <motion.p {...rise(0)} className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pr-4 pl-3 text-xs text-fg-muted backdrop-blur-sm">
             <span className="relative flex size-2">
@@ -71,7 +71,7 @@ export default function Hero() {
             <RoleTicker roles={profile.roles} />
           </motion.div>
 
-          <motion.div {...rise(0.75)} className="mt-10 flex flex-wrap gap-3">
+          <motion.div {...rise(0.75)} className="mt-9 grid grid-cols-1 gap-3 min-[400px]:flex min-[400px]:flex-wrap sm:mt-10">
             <Button href="#projects" size="lg">
               View My Projects
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
@@ -84,9 +84,10 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.2, delay: 0.35, ease }}
-          className="mx-auto w-full max-w-[24rem] lg:col-span-5 lg:max-w-[26rem] lg:justify-self-end"
+          className="w-full sm:mx-auto sm:max-w-[24rem] lg:col-span-5 lg:max-w-[26rem] lg:justify-self-end"
         >
-          <Portrait />
+          <div className="sm:hidden"><Portrait compact /></div>
+          <div className="hidden sm:block"><Portrait /></div>
         </motion.div>
       </div>
 

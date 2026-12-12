@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion';
 import Navbar from './components/layout/Navbar.jsx';
 import Footer from './components/layout/Footer.jsx';
+import MobileActionBar from './components/layout/MobileActionBar.jsx';
 import Hero from './components/sections/Hero.jsx';
 import AtAGlance from './components/sections/AtAGlance.jsx';
 import About from './components/sections/About.jsx';
@@ -36,6 +37,7 @@ export default function App() {
             <Contact />
           </main>
           <Footer />
+          <MobileActionBar />
         </div>
       </ResumeProvider>
     </MotionConfig>
