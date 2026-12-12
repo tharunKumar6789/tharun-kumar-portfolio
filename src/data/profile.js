@@ -40,7 +40,7 @@ export const profile = {
   },
 
   // Public URL once deployed — used for SEO tags in index.html too.
-  siteUrl: '[https://your-domain.com]',
+  siteUrl: 'https://tharun-kumar-portfolio-five.vercel.app',
 };
 
 export const navLinks = [

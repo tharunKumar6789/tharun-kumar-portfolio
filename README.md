@@ -28,8 +28,8 @@ are placeholders. They render in a muted dashed style so they're easy to find. S
 Put a square image (≥ 800×800) in `public/images/` and set `photo: '/images/your-file.jpg'`.
 
 ### Resume
-Save your PDF as `public/resume/D-Tharun-Kumar-Resume.pdf`. All resume buttons detect it
-automatically and switch from **Request Resume** (an email link) to **Download Resume**.
+Save your PDF as `public/resume/D-Tharun-Kumar-Resume.pdf`, then rebuild/redeploy. All resume
+buttons switch from **Request Resume** (an email link) to **Download Resume** (detected at build time).
 
 ## Contact form
 
@@ -84,7 +84,8 @@ src/
 - Zero axe-core accessibility violations; no horizontal overflow at 390 / 820 / 1440 px.
 - Vendor code split into cacheable `react`, `motion` and `icons` chunks (~167 kB gzipped in total).
 - `public/` includes `og-image.png` (1200×630 share card), app icons and `site.webmanifest`.
-  After deploying, make the `og:image` URL in `index.html` absolute.
+- Live: https://tharun-kumar-portfolio-five.vercel.app (Vercel). If the domain changes, update
+  `canonical`, `og:url` and `og:image` in `index.html`, and `siteUrl` in `profile.js`.
 
 ## Deploy
 Any static host: Vercel, Netlify, GitHub Pages or Cloudflare Pages. Build command `npm run build`, output `dist`.

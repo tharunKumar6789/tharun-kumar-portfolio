@@ -1,30 +1,16 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext } from 'react';
 import { profile } from '../data/profile.js';
 
 /**
- * Checks once whether the resume PDF exists in /public.
- * (SPA dev servers return index.html for missing files, so we check the
- * content-type rather than just the status code.)
+ * Whether the resume PDF exists in /public is decided at build time
+ * (see vite.config.js → __RESUME_AVAILABLE__). Drop the PDF in and rebuild/redeploy.
  */
-const ResumeContext = createContext({ available: false, url: profile.resume });
+/* global __RESUME_AVAILABLE__ */
+const value = { available: __RESUME_AVAILABLE__, url: profile.resume };
+const ResumeContext = createContext(value);
 
 export function ResumeProvider({ children }) {
-  const [available, setAvailable] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch(profile.resume, { method: 'HEAD' })
-      .then((res) => {
-        const type = res.headers.get('content-type') || '';
-        if (!cancelled) setAvailable(res.ok && type.includes('pdf'));
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return <ResumeContext.Provider value={{ available, url: profile.resume }}>{children}</ResumeContext.Provider>;
+  return <ResumeContext.Provider value={value}>{children}</ResumeContext.Provider>;
 }
 
 export const useResume = () => useContext(ResumeContext);
