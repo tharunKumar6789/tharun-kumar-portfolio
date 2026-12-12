@@ -1,0 +1,80 @@
+import {
+  SiCucumber,
+  SiDocker,
+  SiEclipseide,
+  SiGit,
+  SiGithub,
+  SiHtml5,
+  SiJavascript,
+  SiJenkins,
+  SiJira,
+  SiApachemaven,
+  SiOpenjdk,
+  SiPostman,
+  SiPython,
+  SiReact,
+  SiSelenium,
+  SiSwagger,
+} from 'react-icons/si';
+import {
+  AppWindow,
+  BadgeCheck,
+  Bot,
+  BrainCircuit,
+  Code,
+  Database,
+  FileSearch,
+  FlaskConical,
+  Gauge,
+  GitMerge,
+  Layers,
+  Network,
+  Palette,
+  ServerCog,
+  TestTube2,
+  Theater,
+} from 'lucide-react';
+
+/**
+ * Brand logos where a recognisable mark exists (Simple Icons),
+ * Lucide glyphs for concepts. All rendered monochrome for a calm grid.
+ */
+const map = {
+  java: SiOpenjdk,
+  python: SiPython,
+  javascript: SiJavascript,
+  sql: Database,
+  selenium: SiSelenium,
+  playwright: Theater,
+  testng: TestTube2,
+  cucumber: SiCucumber,
+  pom: Layers,
+  api: Network,
+  postman: SiPostman,
+  swagger: SiSwagger,
+  restassured: BadgeCheck,
+  html: SiHtml5,
+  css: Palette,
+  react: SiReact,
+  app: AppWindow,
+  docker: SiDocker,
+  git: SiGit,
+  github: SiGithub,
+  maven: SiApachemaven,
+  jenkins: SiJenkins,
+  cicd: GitMerge,
+  ml: BrainCircuit,
+  training: Gauge,
+  evaluation: FlaskConical,
+  rag: FileSearch,
+  llm: Bot,
+  aitest: ServerCog,
+  jira: SiJira,
+  vscode: Code,
+  eclipse: SiEclipseide,
+};
+
+export default function TechIcon({ name, className = 'size-4' }) {
+  const Cmp = map[name] || Code;
+  return <Cmp className={className} aria-hidden />;
+}
